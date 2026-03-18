@@ -1,0 +1,154 @@
+{
+  "name": "SlugDudes Bot Completo",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": "message"
+      },
+      "id": "1",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1,
+      "position": [250, 300],
+      "credentials": {
+        "telegramApi": {
+          "id": "1",
+          "name": "SlugBot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "value1": "={{$json[\"message\"][\"text\"]}}",
+        "rules": {
+          "rules": [
+            { "operation": "equals", "value2": "/website" },
+            { "operation": "equals", "value2": "/x" },
+            { "operation": "equals", "value2": "/youtube" },
+            { "operation": "equals", "value2": "/laboratory" },
+            { "operation": "equals", "value2": "/telegram" },
+            { "operation": "equals", "value2": "/ca" },
+            { "operation": "equals", "value2": "/vote" },
+            { "operation": "equals", "value2": "/test" }
+          ]
+        }
+      },
+      "id": "2",
+      "name": "Switch Commands",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 1,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "chatId": "={{$json[\"message\"][\"chat\"][\"id\"]}}",
+        "text": "🌐 Welcome to the official SlugDudes website! 🐌\n\n🚀 Visit our website: https://www.slugdudes.com/"
+      },
+      "id": "3",
+      "name": "Website",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [800, 50],
+      "credentials": { "telegramApi": { "id": "1", "name": "SlugBot" } }
+    },
+    {
+      "parameters": {
+        "chatId": "={{$json[\"message\"][\"chat\"][\"id\"]}}",
+        "text": "🐦 Follow us on X (Twitter): https://x.com/SlugDudes"
+      },
+      "id": "4",
+      "name": "X",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [800, 120],
+      "credentials": { "telegramApi": { "id": "1", "name": "SlugBot" } }
+    },
+    {
+      "parameters": {
+        "chatId": "={{$json[\"message\"][\"chat\"][\"id\"]}}",
+        "text": "🎧 SlugBeats YouTube Channel:\nhttps://www.youtube.com/@SLUG_BEATS"
+      },
+      "id": "5",
+      "name": "YouTube",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [800, 190],
+      "credentials": { "telegramApi": { "id": "1", "name": "SlugBot" } }
+    },
+    {
+      "parameters": {
+        "chatId": "={{$json[\"message\"][\"chat\"][\"id\"]}}",
+        "text": "🧪 Enter the Slug Laboratory: https://www.slugdudes.com/dress-up-game"
+      },
+      "id": "6",
+      "name": "Laboratory",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [800, 260],
+      "credentials": { "telegramApi": { "id": "1", "name": "SlugBot" } }
+    },
+    {
+      "parameters": {
+        "chatId": "={{$json[\"message\"][\"chat\"][\"id\"]}}",
+        "text": "💬 Join our Telegram community:\nhttps://t.me/+M5bA9GQmHX9jODdh"
+      },
+      "id": "7",
+      "name": "Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [800, 330],
+      "credentials": { "telegramApi": { "id": "1", "name": "SlugBot" } }
+    },
+    {
+      "parameters": {
+        "chatId": "={{$json[\"message\"][\"chat\"][\"id\"]}}",
+        "text": "🪙 Contract Address:\nDgx93iyJxhfpTcT5mrtmKVFYUysvXC9SijbisneErzP1"
+      },
+      "id": "8",
+      "name": "CA",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [800, 400],
+      "credentials": { "telegramApi": { "id": "1", "name": "SlugBot" } }
+    },
+    {
+      "parameters": {
+        "chatId": "={{$json[\"message\"][\"chat\"][\"id\"]}}",
+        "text": "🗳️ Vote for SlugDudes!\nCoinSniper – https://coinsniper.net/coin/83167\nCoinMooner – https://coinmooner.com/coins/slugdudes-slugs"
+      },
+      "id": "9",
+      "name": "Vote",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [800, 470],
+      "credentials": { "telegramApi": { "id": "1", "name": "SlugBot" } }
+    },
+    {
+      "parameters": {
+        "chatId": "={{$json[\"message\"][\"chat\"][\"id\"]}}",
+        "text": "🤖 Bot funcionando correctamente ✅\n\nComandos disponibles:\n🌐 /website\n🐦 /x\n🎧 /youtube\n🧪 /laboratory\n💬 /telegram\n🪙 /ca\n🗳️ /vote"
+      },
+      "id": "10",
+      "name": "Test",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [800, 540],
+      "credentials": { "telegramApi": { "id": "1", "name": "SlugBot" } }
+    }
+  ],
+  "connections": {
+    "1": { "main": [[{ "node": "Switch Commands", "type": "main", "index": 0 }]] },
+    "2": {
+      "main": [
+        [{ "node": "Website", "type": "main", "index": 0 }],
+        [{ "node": "X", "type": "main", "index": 0 }],
+        [{ "node": "YouTube", "type": "main", "index": 0 }],
+        [{ "node": "Laboratory", "type": "main", "index": 0 }],
+        [{ "node": "Telegram", "type": "main", "index": 0 }],
+        [{ "node": "CA", "type": "main", "index": 0 }],
+        [{ "node": "Vote", "type": "main", "index": 0 }],
+        [{ "node": "Test", "type": "main", "index": 0 }]
+      ]
+    }
+  }
+}

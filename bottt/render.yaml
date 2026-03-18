@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: slugdudes-bot
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: USE_TELEGRAM_WEBHOOK
+        value: "true"
+      - key: AUTO_START_PUMPFUN_MONITOR
+        value: "true"
+      - key: PORT
+        value: "3001"
+    autoDeploy: true
+    branch: main

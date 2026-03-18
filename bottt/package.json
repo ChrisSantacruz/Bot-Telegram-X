@@ -1,0 +1,32 @@
+{
+  "name": "bot",
+  "version": "1.0.0",
+  "packageManager": "pnpm@10.16.1",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "dev": "node server.js",
+    "ci-install": "npm ci --prefer-offline --no-audit --no-fund"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "mongodb": "^5.7.0",
+    "@solana/web3.js": "^1.98.2",
+    "axios": "^1.10.0",
+    "bignumber.js": "^9.3.0",
+    "cheerio": "^1.0.0",
+    "dotenv": "^16.0.3",
+    "express": "^4.18.2",
+    "multer": "^2.0.2",
+    "node-fetch": "^2.6.7",
+    "node-telegram-bot-api": "^0.66.0",
+    "puppeteer": "^21.0.0",
+    "twitter-api-v2": "^1.27.0",
+    "ws": "^8.13.0"
+  }
+}

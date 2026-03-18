@@ -1,0 +1,6 @@
+TEXTO: Slugs is Back [time:300000]
+IMAGEN: uploads/1757900360908-photo_5062536058863988575_y.jpg
+---
+TEXTO: Slug Gang [time:120000]
+IMAGEN: uploads/1757900391044-photo_5062536058863988576_y.jpg
+---
